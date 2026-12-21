@@ -1,0 +1,63 @@
+---
+import Pill from './Pill.astro';
+import StatusPill from './StatusPill.astro';
+import { courseById, KIND_LABELS, url, type Project } from '../lib/catalog';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const courses = project.courses.map((id) => courseById.get(id)).filter((c) => c !== undefined);
+const issuers = [...new Set(courses.map((c) => c.issuer))];
+const hasDemo = project.demo.type !== 'none';
+---
+
+<article
+  class="project-card group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-within:ring-2 focus-within:ring-indigo-500 dark:border-slate-800 dark:bg-slate-900"
+  data-issuers={issuers.join('|')}
+  data-skills={project.skills.join('|')}
+  data-kind={project.kind}
+  data-status={project.status}
+  data-search={[project.title, project.tagline, ...project.skills, ...project.stack, ...courses.map((c) => c.name)].join(' ').toLowerCase()}
+>
+  <div class="relative aspect-[1200/630] overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500">
+    {
+      project.cover_src ? (
+        <img src={url(project.cover_src)} alt="" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+      ) : (
+        <div class="flex h-full items-center justify-center text-5xl font-bold text-white/90" aria-hidden="true">
+          {project.title.slice(0, 1)}
+        </div>
+      )
+    }
+    {project.example && <Pill tone="example" class="absolute left-3 top-3">Example</Pill>}
+  </div>
+
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <div class="flex flex-wrap items-center gap-2">
+      <StatusPill status={project.status} />
+      <Pill tone="outline">{KIND_LABELS[project.kind]}</Pill>
+      {hasDemo && <Pill tone="live">▶ {project.demo.type === 'video' ? 'Video' : project.demo.type === 'notebook' ? 'Notebook' : 'Live demo'}</Pill>}
+    </div>
+    <h3 class="text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+      <a href={url(`projects/${project.slug}/`)} class="after:absolute after:inset-0 focus:outline-none">{project.title}</a>
+    </h3>
+    <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{project.tagline}</p>
+    <ul class="mt-auto flex flex-wrap gap-1.5 pt-1" aria-label="Skills">
+      {
+        project.skills.slice(0, 4).map((skill) => (
+          <li>
+            <Pill tone="accent">{skill}</Pill>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      courses.length > 0 && (
+        <p class="border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+          {courses.map((c) => `${c.issuer} · ${c.name}`).join(' / ')}
+        </p>
+      )
+    }
+  </div>
+</article>

@@ -1,0 +1,40 @@
+name: CI
+
+# Validates catalog metadata, checks the README's generated sections are current,
+# and makes sure the showcase site still builds. Project-specific test suites run
+# in their own workflows (see docs/templates/project-ci.yml).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalog-and-site:
+    name: Catalog & site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate catalog and README
+        run: npm run catalog:check
+
+      - name: Build showcase site
+        run: npm run site:build

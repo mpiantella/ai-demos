@@ -1,0 +1,21 @@
+# Keeps repo tooling, the showcase site and GitHub Actions current.
+# Projects manage their own dependencies; add an entry per project here if you want
+# Dependabot to cover it too (directory: /projects/<slug>).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      site-and-tooling:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

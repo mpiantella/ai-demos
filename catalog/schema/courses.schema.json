@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mpiantella.github.io/ai-demos/schema/courses.schema.json",
+  "title": "Courses & credentials registry",
+  "description": "Schema for catalog/courses.yaml. Every course, certification and badge is listed here, with or without a hands-on project. Field names mirror the portfolio site's Certification model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["courses"],
+  "properties": {
+    "courses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/course" }
+    }
+  },
+  "$defs": {
+    "date": {
+      "description": "YYYY-MM-DD or YYYY-MM.",
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?$"
+    },
+    "course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "issuer", "credential_type", "status"],
+      "properties": {
+        "id": {
+          "description": "Stable kebab-case id, conventionally <issuer>-<course> (e.g. anthropic-claude-code-in-action).",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": { "type": "string", "minLength": 3 },
+        "issuer": {
+          "description": "Organization that issues the credential (e.g. Anthropic, AWS, DeepLearning.AI).",
+          "type": "string"
+        },
+        "platform": {
+          "description": "Where the course is taken, if different from the issuer (e.g. Coursera, Skilljar).",
+          "type": "string"
+        },
+        "url": { "description": "Public course page.", "type": "string", "format": "uri" },
+        "credential_type": {
+          "description": "certification = proctored exam; professional-certificate = multi-course program; certificate = course completion certificate; badge = digital badge (e.g. Credly); course-completion = no formal credential; none = self-study.",
+          "enum": ["certification", "professional-certificate", "certificate", "badge", "course-completion", "none"]
+        },
+        "level": { "enum": ["foundational", "intermediate", "advanced", "professional"] },
+        "status": { "enum": ["planned", "in-progress", "completed", "expired"] },
+        "started": { "$ref": "#/$defs/date" },
+        "issue_date": { "$ref": "#/$defs/date" },
+        "expiry_date": { "$ref": "#/$defs/date" },
+        "credential_id": {
+          "description": "Exactly as shown on the credential. Never invent one.",
+          "type": "string"
+        },
+        "credential_url": {
+          "description": "Public verification link (Credly, Accredible, issuer portal).",
+          "type": "string",
+          "format": "uri"
+        },
+        "badge_url": {
+          "description": "Badge image: a path relative to catalog/ (e.g. badges/aws-ai-practitioner.png) or an https URL.",
+          "type": "string"
+        },
+        "hours": { "description": "Approximate course length in hours.", "type": "number", "minimum": 0 },
+        "skills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "key_takeaways": {
+          "description": "What you learned, especially for courses without a project.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "example": {
+          "description": "Template/example entry. Excluded from catalog.json.",
+          "type": "boolean"
+        }
+      },
+      "if": { "properties": { "status": { "const": "completed" } }, "required": ["status"] },
+      "then": { "required": ["issue_date"] }
+    }
+  }
+}

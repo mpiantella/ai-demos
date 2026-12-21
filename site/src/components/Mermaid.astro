@@ -1,0 +1,35 @@
+---
+// Renders ```mermaid code blocks on the client (GitHub renders them natively; Astro doesn't).
+// Loaded only on pages that include this component; mermaid itself is fetched lazily.
+---
+
+<script>
+  const SELECTOR = 'pre[data-language="mermaid"], pre > code.language-mermaid';
+
+  async function renderDiagrams() {
+    const blocks = [...document.querySelectorAll<HTMLElement>(SELECTOR)];
+    const existing = [...document.querySelectorAll<HTMLElement>('.mermaid-diagram')];
+    if (!blocks.length && !existing.length) return;
+
+    for (const block of blocks) {
+      const pre = block.closest('pre') ?? block;
+      const div = document.createElement('div');
+      div.className = 'mermaid-diagram not-prose my-8 flex justify-center overflow-x-auto';
+      div.dataset.source = pre.textContent ?? '';
+      pre.replaceWith(div);
+    }
+
+    const { default: mermaid } = await import('mermaid');
+    const dark = document.documentElement.classList.contains('dark');
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral' });
+    const nodes = [...document.querySelectorAll<HTMLElement>('.mermaid-diagram')];
+    for (const node of nodes) {
+      node.removeAttribute('data-processed');
+      node.textContent = node.dataset.source ?? '';
+    }
+    await mermaid.run({ nodes });
+  }
+
+  renderDiagrams();
+  document.addEventListener('themechange', renderDiagrams);
+</script>

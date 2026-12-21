@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Class-based dark mode, toggled in Base.astro and persisted in localStorage. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Shiki dual themes: switch code colors when dark mode is on. */
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+.astro-code {
+  border: 1px solid var(--color-slate-200);
+}
+.dark .astro-code {
+  border-color: var(--color-slate-800);
+}
+
+/* GitHub-style alerts (> [!NOTE]) converted by remark-project-readme.mjs. */
+.prose blockquote.callout {
+  font-style: normal;
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  quotes: none;
+}
+.prose blockquote.callout p:first-child::before,
+.prose blockquote.callout p:last-child::after {
+  content: none;
+}
+.prose blockquote.callout-note,
+.prose blockquote.callout-tip {
+  border-color: var(--color-indigo-500);
+  background: color-mix(in oklab, var(--color-indigo-500) 8%, transparent);
+}
+.prose blockquote.callout-important,
+.prose blockquote.callout-warning,
+.prose blockquote.callout-caution {
+  border-color: var(--color-amber-500);
+  background: color-mix(in oklab, var(--color-amber-500) 10%, transparent);
+}
+
+/* Mermaid diagrams rendered on the client. */
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}

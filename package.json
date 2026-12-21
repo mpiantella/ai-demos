@@ -1,0 +1,29 @@
+{
+  "name": "ai-demos",
+  "private": true,
+  "type": "module",
+  "description": "AI training portfolio: hands-on demos for AI certification courses, with a generated README, showcase site and catalog feed.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "site"
+  ],
+  "scripts": {
+    "catalog:validate": "node scripts/catalog.mjs validate",
+    "catalog:build": "node scripts/catalog.mjs build",
+    "catalog:readme": "node scripts/catalog.mjs readme",
+    "catalog:check": "node scripts/catalog.mjs validate && node scripts/catalog.mjs readme --check",
+    "catalog:summary": "node scripts/catalog.mjs summary",
+    "new-project": "node scripts/catalog.mjs new",
+    "site:dev": "npm run dev -w site",
+    "site:build": "npm run build -w site",
+    "site:preview": "npm run preview -w site"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,75 @@
+---
+import { url, type Project } from '../lib/catalog';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { demo } = project;
+
+function youtubeEmbed(link: string | null): string | null {
+  if (!link) return null;
+  const m = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);
+  return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : null;
+}
+const video = demo.type === 'video' ? youtubeEmbed(demo.url) : null;
+const cta = {
+  external: { label: 'Launch the live demo', hint: 'Hosted outside this site.' },
+  notebook: { label: 'Open the notebook', hint: 'Runs in Colab or renders in nbviewer.' },
+  video: { label: 'Watch the walkthrough', hint: 'Recorded demo.' },
+} as const;
+---
+
+{
+  demo.type === 'embed' && demo.src && (
+    <section aria-labelledby="demo-heading" class="mb-12 overflow-hidden rounded-2xl border border-slate-200 shadow-sm dark:border-slate-800">
+      <div class="flex items-center justify-between gap-4 border-b border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900">
+        <h2 id="demo-heading" class="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" />
+          Live demo
+        </h2>
+        <a href={url(demo.src)} target="_blank" rel="noopener" class="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+          Open full screen ↗
+        </a>
+      </div>
+      <iframe
+        src={url(demo.src)}
+        title={`${project.title}: live demo`}
+        loading="lazy"
+        class="h-[760px] w-full bg-white dark:bg-slate-950"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+        allow="clipboard-write"
+      />
+      {demo.note && <p class="border-t border-slate-200 px-4 py-2 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">{demo.note}</p>}
+    </section>
+  )
+}
+
+{
+  video && (
+    <section aria-label="Demo video" class="mb-12 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
+      <iframe
+        src={video}
+        title={`${project.title}: demo video`}
+        loading="lazy"
+        class="aspect-video w-full"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      />
+    </section>
+  )
+}
+
+{
+  (demo.type === 'external' || demo.type === 'notebook' || (demo.type === 'video' && !video)) && demo.url && (
+    <section aria-label="Demo" class="mb-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-indigo-200 bg-indigo-50 p-6 sm:flex-row sm:items-center dark:border-indigo-900 dark:bg-indigo-950/40">
+      <div>
+        <h2 class="font-semibold text-slate-900 dark:text-white">{cta[demo.type].label}</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">{demo.note ?? cta[demo.type].hint}</p>
+      </div>
+      <a href={demo.url} target="_blank" rel="noopener" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
+        {cta[demo.type].label} ↗
+      </a>
+    </section>
+  )
+}

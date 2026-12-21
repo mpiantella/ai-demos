@@ -1,0 +1,19 @@
+---
+// Small rounded label used for status, kind, skills and stack.
+interface Props {
+  tone?: 'neutral' | 'accent' | 'outline' | 'example' | 'live';
+  class?: string;
+}
+const { tone = 'neutral', class: className } = Astro.props;
+const tones = {
+  neutral: 'bg-slate-100 text-slate-700 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700',
+  accent: 'bg-indigo-50 text-indigo-700 ring-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:ring-indigo-900',
+  outline: 'bg-transparent text-slate-600 ring-slate-300 dark:text-slate-400 dark:ring-slate-700',
+  example: 'bg-slate-900 text-white ring-slate-900 dark:bg-white dark:text-slate-900 dark:ring-white',
+  live: 'bg-cyan-50 text-cyan-800 ring-cyan-200 dark:bg-cyan-950/60 dark:text-cyan-300 dark:ring-cyan-900',
+};
+---
+
+<span class:list={['inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset', tones[tone], className]}>
+  <slot />
+</span>

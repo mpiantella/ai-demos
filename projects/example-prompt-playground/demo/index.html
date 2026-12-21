@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Anatomy Builder</title>
+    <meta name="description" content="Compose a structured prompt block by block. Runs entirely in your browser." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Prompt Anatomy Builder</h1>
+        <p class="sub">Build a structured prompt one block at a time and watch how each part changes it.</p>
+      </div>
+      <label class="preset">
+        <span>Start from a preset</span>
+        <select id="preset"></select>
+      </label>
+    </header>
+
+    <main class="grid">
+      <form id="builder" class="panel" aria-label="Prompt blocks"></form>
+
+      <section class="panel output" aria-labelledby="output-heading">
+        <div class="output-head">
+          <h2 id="output-heading">Assembled prompt</h2>
+          <button id="copy" type="button">Copy</button>
+        </div>
+        <pre id="output" tabindex="0" aria-live="polite"></pre>
+        <dl class="metrics">
+          <div><dt>Characters</dt><dd id="m-chars">0</dd></div>
+          <div><dt>≈ Tokens</dt><dd id="m-tokens" title="Rough heuristic: about 4 characters per token">0</dd></div>
+          <div><dt>Blocks</dt><dd id="m-blocks">0</dd></div>
+        </dl>
+        <h3>Structure checklist</h3>
+        <ul id="checklist" class="checklist"></ul>
+      </section>
+    </main>
+
+    <footer>
+      Example project in the AI training portfolio. Runs entirely in your browser and makes no API calls.
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mpiantella.github.io/ai-demos/schema/project.schema.json",
+  "title": "Portfolio project metadata",
+  "description": "Schema for projects/<slug>/project.yaml. This file is the source of truth for the root README, the showcase site and catalog.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "title",
+    "tagline",
+    "summary",
+    "kind",
+    "courses",
+    "status",
+    "skills",
+    "stack",
+    "highlights",
+    "demo",
+    "ai_assistance",
+    "started"
+  ],
+  "properties": {
+    "slug": {
+      "description": "Must equal the folder name under projects/.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": { "type": "string", "minLength": 3, "maxLength": 80 },
+    "tagline": {
+      "description": "One-line hook shown on cards and in tables. Lead with the outcome.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 140
+    },
+    "summary": {
+      "description": "2-4 sentences: the problem, what was built, and why it matters.",
+      "type": "string",
+      "minLength": 20
+    },
+    "kind": {
+      "description": "app = runnable application; agent = agentic system; notebook = Jupyter/Colab; pipeline = data/ML/eval pipeline; notes = write-up with no implementation.",
+      "enum": ["app", "agent", "notebook", "pipeline", "notes"]
+    },
+    "courses": {
+      "description": "Course ids from catalog/courses.yaml that this project accompanies.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "status": { "enum": ["planned", "in-progress", "complete"] },
+    "featured": {
+      "description": "Featured projects lead the README and the site.",
+      "type": "boolean"
+    },
+    "example": {
+      "description": "Template/example content. Shown with an Example badge, excluded from catalog.json.",
+      "type": "boolean"
+    },
+    "skills": {
+      "description": "Skills demonstrated, in Title case (e.g. 'Retrieval-augmented generation', 'Tool use', 'Evals').",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "stack": {
+      "description": "Languages, frameworks, services (e.g. 'Python', 'Claude API', 'LangGraph').",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "models": {
+      "description": "Model IDs used, exactly as passed to the API.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "highlights": {
+      "description": "Up to 5 concrete, eye-catching bullets. Quantify where honest.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 5, "maxLength": 180 }
+    },
+    "cover": {
+      "description": "Path relative to the project folder (e.g. assets/cover.png) or an https URL.",
+      "type": "string"
+    },
+    "started": { "$ref": "#/$defs/date" },
+    "completed": { "$ref": "#/$defs/date" },
+    "demo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "description": "embed = static web build served on the site; external = hosted elsewhere; video = recording; notebook = Colab/nbviewer link; none = run locally only.",
+          "enum": ["embed", "external", "video", "notebook", "none"]
+        },
+        "path": {
+          "description": "embed only: folder (relative to the project) containing index.html.",
+          "type": "string"
+        },
+        "build": {
+          "description": "embed only, optional: shell command run in the project folder before copying `path` (Node-based demos).",
+          "type": "string"
+        },
+        "url": { "type": "string", "format": "uri" },
+        "note": {
+          "description": "Short caveat shown next to the demo (e.g. 'Bring your own API key').",
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "embed" } } },
+          "then": { "required": ["path"] }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["external", "video", "notebook"] } } },
+          "then": { "required": ["url"] }
+        }
+      ]
+    },
+    "ai_assistance": {
+      "description": "Transparent disclosure of how AI tools were used to build this project.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tools", "level"],
+      "properties": {
+        "tools": { "type": "array", "items": { "type": "string" } },
+        "level": {
+          "description": "none = hand-written; minimal = autocomplete/snippets; pair = human-led with an AI pair programmer; agent-led = agents drafted most code, human reviewed and directed.",
+          "enum": ["none", "minimal", "pair", "agent-led"]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "links": {
+      "description": "Extra links: blog post, slides, video walkthrough.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "url"],
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  },
+  "if": { "properties": { "status": { "const": "complete" } }, "required": ["status"] },
+  "then": { "required": ["completed"] },
+  "$defs": {
+    "date": {
+      "description": "YYYY-MM-DD or YYYY-MM.",
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?$"
+    }
+  }
+}

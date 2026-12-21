@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import Pill from '../components/Pill.astro';
+import StatusPill from '../components/StatusPill.astro';
+import { catalog, CREDENTIAL_LABELS, formatDate, projectBySlug, url, type CourseStatus } from '../lib/catalog';
+
+const groups: { status: CourseStatus; title: string; blurb: string }[] = [
+  { status: 'completed', title: 'Earned', blurb: 'Completed courses and credentials, with verification links.' },
+  { status: 'in-progress', title: 'In progress', blurb: 'Courses I am working through right now.' },
+  { status: 'planned', title: 'Planned', blurb: 'Next on the learning path.' },
+  { status: 'expired', title: 'Expired', blurb: 'Credentials past their validity window.' },
+];
+const sections = groups.map((g) => ({ ...g, courses: catalog.courses.filter((c) => c.status === g.status) })).filter((g) => g.courses.length);
+const initials = (issuer: string) =>
+  issuer
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 3)
+    .toUpperCase();
+---
+
+<Base title="Certifications & badges" description="AI courses, certifications and badges, with verification links and the projects built for each.">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Certifications &amp; badges</h1>
+    <p class="mt-3 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+      Every course on the learning path, including those without a hands-on project. Earned credentials link to the issuer's public verification page.
+    </p>
+
+    {
+      sections.length === 0 && (
+        <p class="mt-12 rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500 dark:border-slate-700">No courses registered yet.</p>
+      )
+    }
+
+    {
+      sections.map((section) => (
+        <section class="mt-14" aria-labelledby={`group-${section.status}`}>
+          <div class="flex items-baseline gap-3">
+            <h2 id={`group-${section.status}`} class="text-xl font-bold text-slate-900 dark:text-white">
+              {section.title}
+            </h2>
+            <span class="text-sm text-slate-500">{section.courses.length}</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{section.blurb}</p>
+
+          <div class="mt-6 grid gap-6 md:grid-cols-2">
+            {section.courses.map((course) => (
+              <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex items-start gap-4">
+                  {course.badge_src ? (
+                    <img src={url(course.badge_src)} alt={`${course.name} badge`} class="h-16 w-16 shrink-0 object-contain" loading="lazy" />
+                  ) : (
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-lg font-bold text-white"
+                      aria-hidden="true"
+                    >
+                      {initials(course.issuer)}
+                    </div>
+                  )}
+                  <div class="min-w-0 flex-1">
+                    <h3 class="font-semibold leading-snug text-slate-900 dark:text-white">
+                      {course.url ? (
+                        <a class="hover:underline" href={course.url}>
+                          {course.name}
+                        </a>
+                      ) : (
+                        course.name
+                      )}
+                    </h3>
+                    <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+                      {course.issuer}
+                      {course.platform && ` via ${course.platform}`}
+                    </p>
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                      <StatusPill status={course.status} />
+                      <Pill tone="outline">{CREDENTIAL_LABELS[course.credential_type]}</Pill>
+                      {course.level && <Pill tone="outline">{course.level}</Pill>}
+                      {course.example && <Pill tone="example">Example</Pill>}
+                    </div>
+                  </div>
+                </div>
+
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+                  {course.started && (
+                    <div>
+                      <dt class="text-xs text-slate-500">Started</dt>
+                      <dd>{formatDate(course.started)}</dd>
+                    </div>
+                  )}
+                  {course.issue_date && (
+                    <div>
+                      <dt class="text-xs text-slate-500">Issued</dt>
+                      <dd>{formatDate(course.issue_date)}</dd>
+                    </div>
+                  )}
+                  {course.expiry_date && (
+                    <div>
+                      <dt class="text-xs text-slate-500">Expires</dt>
+                      <dd>{formatDate(course.expiry_date)}</dd>
+                    </div>
+                  )}
+                  {course.hours !== undefined && (
+                    <div>
+                      <dt class="text-xs text-slate-500">Length</dt>
+                      <dd>{course.hours} h</dd>
+                    </div>
+                  )}
+                </dl>
+
+                {course.skills.length > 0 && (
+                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Skills">
+                    {course.skills.map((s) => (
+                      <li>
+                        <Pill tone="accent">{s}</Pill>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {course.key_takeaways.length > 0 && (
+                  <details class="mt-4 text-sm">
+                    <summary class="cursor-pointer font-medium text-slate-700 dark:text-slate-300">Key takeaways</summary>
+                    <ul class="mt-2 list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-400">
+                      {course.key_takeaways.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+
+                <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
+                  {course.credential_url && (
+                    <a href={course.credential_url} class="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500">
+                      Verify credential ↗
+                    </a>
+                  )}
+                  {course.projects.map((slug) => (
+                    <a href={url(`projects/${slug}/`)} class="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+                      Project: {projectBySlug.get(slug)?.title ?? slug} →
+                    </a>
+                  ))}
+                  {course.projects.length === 0 && <span class="text-xs text-slate-500">Learning only, no project</span>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>

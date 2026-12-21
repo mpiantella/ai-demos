@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Prompt Anatomy Builder</title>
+  <desc id="desc">Prompt blocks (role, context, examples, task, format) flowing into one assembled prompt.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-weight="700">
+    <g font-size="26" fill="#e0e7ff">
+      <rect x="90" y="110" width="360" height="62" rx="14" fill="#312e81"/>
+      <text x="120" y="150">ROLE</text>
+      <rect x="90" y="192" width="360" height="62" rx="14" fill="#3730a3"/>
+      <text x="120" y="232">CONTEXT</text>
+      <rect x="90" y="274" width="360" height="62" rx="14" fill="#4338ca"/>
+      <text x="120" y="314">EXAMPLES</text>
+      <rect x="90" y="356" width="360" height="62" rx="14" fill="#4f46e5"/>
+      <text x="120" y="396">TASK</text>
+      <rect x="90" y="438" width="360" height="62" rx="14" fill="#6366f1"/>
+      <text x="120" y="478">OUTPUT FORMAT</text>
+    </g>
+    <path d="M480 305 H600" stroke="url(#accent)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M585 285 L610 305 L585 325" fill="none" stroke="#22d3ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="640" y="110" width="470" height="390" rx="22" fill="#020617" stroke="#334155" stroke-width="2"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="500" font-size="22">
+      <text x="675" y="165" fill="#94a3b8">SYSTEM</text>
+      <text x="675" y="200" fill="#e2e8f0">You are …</text>
+      <text x="675" y="250" fill="#94a3b8">USER</text>
+      <text x="675" y="285" fill="#818cf8">&lt;context&gt;</text>
+      <text x="705" y="318" fill="#e2e8f0">…</text>
+      <text x="675" y="351" fill="#818cf8">&lt;/context&gt;</text>
+      <text x="675" y="395" fill="#22d3ee">&lt;task&gt;</text>
+      <text x="705" y="428" fill="#e2e8f0">…</text>
+      <text x="675" y="461" fill="#22d3ee">&lt;/task&gt;</text>
+    </g>
+    <text x="90" y="575" font-size="34" fill="#ffffff">Prompt Anatomy Builder</text>
+    <text x="1110" y="575" font-size="22" font-weight="500" fill="#a5b4fc" text-anchor="end">AI training portfolio · example</text>
+  </g>
+</svg>

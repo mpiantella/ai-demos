@@ -1,0 +1,51 @@
+# Courses & credentials registry
+# ──────────────────────────────────────────────────────────────────────────────
+# Every course, certification and badge goes here, whether or not it has a
+# hands-on project. Projects reference these ids in `courses:`.
+#
+# Schema: catalog/schema/courses.schema.json · Guide: docs/project-standards.md
+# Add or update entries with `/add-course` in Claude Code, then run
+# `npm run catalog:check && npm run catalog:readme`.
+#
+# Only record credential facts exactly as they appear on the credential.
+# Never guess a credential_id, issue_date or verification URL.
+#
+# Full field reference (copy, uncomment, fill in):
+#
+#  - id: aws-certified-ai-practitioner          # kebab-case, <issuer>-<course>
+#    name: AWS Certified AI Practitioner
+#    issuer: Amazon Web Services
+#    platform: AWS Skill Builder                 # optional, if different from issuer
+#    url: https://aws.amazon.com/certification/certified-ai-practitioner/
+#    credential_type: certification              # certification | professional-certificate | certificate | badge | course-completion | none
+#    level: foundational                         # foundational | intermediate | advanced | professional
+#    status: completed                           # planned | in-progress | completed | expired
+#    started: 2026-01-05
+#    issue_date: 2026-02-14                      # required when status is completed
+#    expiry_date: 2029-02-14
+#    credential_id: ABC123                       # exactly as shown on the credential
+#    credential_url: https://www.credly.com/badges/...   # public verification link
+#    badge_url: badges/aws-certified-ai-practitioner.png  # file under catalog/badges/, or an https URL
+#    hours: 15
+#    skills: [Generative AI fundamentals, Responsible AI, Amazon Bedrock]
+#    key_takeaways:
+#      - One sentence per insight, especially for courses without a project.
+
+courses:
+  - id: example-course
+    name: Example Course (replace with your first real course)
+    issuer: Example Academy
+    url: https://example.com/courses/prompt-engineering
+    credential_type: badge
+    level: foundational
+    status: in-progress
+    started: 2026-12-20
+    hours: 4
+    skills:
+      - Prompt engineering
+      - Structured prompting
+      - Few-shot examples
+    key_takeaways:
+      - Separating role, context, task and output format makes prompts easier to debug and reuse.
+      - Delimiting inputs with XML-style tags reduces ambiguity between instructions and data.
+    example: true

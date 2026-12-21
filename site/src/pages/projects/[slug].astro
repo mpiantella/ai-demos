@@ -1,0 +1,158 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DemoPanel from '../../components/DemoPanel.astro';
+import Mermaid from '../../components/Mermaid.astro';
+import Pill from '../../components/Pill.astro';
+import StatusPill from '../../components/StatusPill.astro';
+import { AI_LEVEL_LABELS, catalog, courseById, CREDENTIAL_LABELS, formatDate, KIND_LABELS, url, type Project } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return catalog.projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const entry = await getEntry('readmes', project.slug);
+const Content = entry ? (await render(entry)).Content : null;
+const courses = project.courses.map((id) => courseById.get(id)).filter((c) => c !== undefined);
+const timeline = [formatDate(project.started), project.completed ? formatDate(project.completed) : 'present'].join(' – ');
+const heading = 'text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400';
+---
+
+<Base title={project.title} description={project.tagline} image={project.cover_url}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <a href={url('')} class="text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">← All projects</a>
+
+    <header class="mt-6 border-b border-slate-200 pb-8 dark:border-slate-800">
+      <div class="flex flex-wrap items-center gap-2">
+        <StatusPill status={project.status} />
+        <Pill tone="outline">{KIND_LABELS[project.kind]}</Pill>
+        {project.example && <Pill tone="example">Example</Pill>}
+      </div>
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">{project.title}</h1>
+      <p class="mt-3 max-w-3xl text-lg text-slate-600 dark:text-slate-400">{project.tagline}</p>
+      <ul class="mt-6 grid max-w-3xl gap-2 text-sm text-slate-700 dark:text-slate-300">
+        {
+          project.highlights.map((h) => (
+            <li class="flex gap-2">
+              <span class="text-indigo-500" aria-hidden="true">
+                ✦
+              </span>
+              {h}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={project.repo_url} class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
+          View source on GitHub ↗
+        </a>
+        {
+          project.links.map((link) => (
+            <a href={link.url} class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
+              {link.label} ↗
+            </a>
+          ))
+        }
+      </div>
+    </header>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div class="min-w-0">
+        <DemoPanel project={project} />
+        {
+          Content ? (
+            <article class="prose prose-slate max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-a:text-indigo-600 prose-img:rounded-xl dark:prose-a:text-indigo-400">
+              <Content />
+            </article>
+          ) : (
+            <p class="text-slate-500">This project has no README yet.</p>
+          )
+        }
+      </div>
+
+      <aside class="space-y-8 lg:sticky lg:top-24 lg:self-start" aria-label="Project details">
+        <section>
+          <h2 class={heading}>Course &amp; credential</h2>
+          <div class="mt-3 space-y-3">
+            {
+              courses.map((course) => (
+                <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+                  <div class="flex items-start gap-3">
+                    {course.badge_src && <img src={url(course.badge_src)} alt={`${course.name} badge`} class="h-12 w-12 shrink-0 object-contain" loading="lazy" />}
+                    <div class="min-w-0">
+                      <p class="font-semibold leading-snug text-slate-900 dark:text-white">
+                        {course.url ? (
+                          <a class="hover:underline" href={course.url}>
+                            {course.name}
+                          </a>
+                        ) : (
+                          course.name
+                        )}
+                      </p>
+                      <p class="text-sm text-slate-500 dark:text-slate-400">
+                        {course.issuer} · {CREDENTIAL_LABELS[course.credential_type]}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <StatusPill status={course.status} />
+                    {course.issue_date && <span class="text-xs text-slate-500">{formatDate(course.issue_date)}</span>}
+                    {course.example && <Pill tone="example">Example</Pill>}
+                  </div>
+                  {course.credential_url && (
+                    <a
+                      href={course.credential_url}
+                      class="mt-3 inline-flex w-full justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500"
+                    >
+                      Verify credential ↗
+                    </a>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section>
+          <h2 class={heading}>Skills</h2>
+          <ul class="mt-3 flex flex-wrap gap-1.5">{project.skills.map((s) => <li><Pill tone="accent">{s}</Pill></li>)}</ul>
+        </section>
+
+        <section>
+          <h2 class={heading}>Stack</h2>
+          <ul class="mt-3 flex flex-wrap gap-1.5">{project.stack.map((s) => <li><Pill>{s}</Pill></li>)}</ul>
+        </section>
+
+        {
+          project.models.length > 0 && (
+            <section>
+              <h2 class={heading}>Models</h2>
+              <ul class="mt-3 space-y-1 font-mono text-sm">
+                {project.models.map((m) => (
+                  <li>{m}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <section>
+          <h2 class={heading}>Timeline</h2>
+          <p class="mt-3 text-sm">{timeline}</p>
+        </section>
+
+        <section>
+          <h2 class={heading}>AI assistance</h2>
+          <p class="mt-3 text-sm font-medium text-slate-900 dark:text-white">{AI_LEVEL_LABELS[project.ai_assistance.level]}</p>
+          {project.ai_assistance.tools.length > 0 && <p class="text-sm text-slate-500 dark:text-slate-400">{project.ai_assistance.tools.join(', ')}</p>}
+          {project.ai_assistance.notes && <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{project.ai_assistance.notes}</p>}
+        </section>
+      </aside>
+    </div>
+  </div>
+  <Mermaid />
+</Base>
