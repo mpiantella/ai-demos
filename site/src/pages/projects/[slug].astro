@@ -117,15 +117,15 @@ const heading = 'text-xs font-semibold uppercase tracking-wider text-slate-500 d
           </div>
         </section>
 
-        <section>
+        {project.skills.length > 0 && <section>
           <h2 class={heading}>Skills</h2>
           <ul class="mt-3 flex flex-wrap gap-1.5">{project.skills.map((s) => <li><Pill tone="accent">{s}</Pill></li>)}</ul>
-        </section>
+        </section>}
 
-        <section>
+        {project.stack.length > 0 && <section>
           <h2 class={heading}>Stack</h2>
           <ul class="mt-3 flex flex-wrap gap-1.5">{project.stack.map((s) => <li><Pill>{s}</Pill></li>)}</ul>
-        </section>
+        </section>}
 
         {
           project.models.length > 0 && (

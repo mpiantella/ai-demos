@@ -12,7 +12,7 @@
  *   build                                      site data, catalog.json feed, demo and asset copies
  *   readme [--check]                           regenerate the root README's generated sections
  *   summary                                    short status (used by the SessionStart hook)
- *   new <slug> [--title ""] [--course <id>] [--kind <kind>]   scaffold from projects/_template
+ *   new <slug> --course <id> [--title ""] [--kind <kind>]   scaffold from projects/_template
  */
 import { readFile, writeFile, readdir, mkdir, cp, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -43,22 +43,11 @@ const P = {
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const KINDS = ['app', 'agent', 'notebook', 'pipeline', 'notes'];
 
-/** README sections every project must have. `notes` projects have no code, so fewer. */
+/** README sections every project must have. `notes` projects have no code to run. */
 const REQUIRED_HEADINGS = {
-  default: [
-    'What this demonstrates',
-    'Course & credential',
-    'Highlights',
-    'Architecture',
-    'Demo',
-    'Quick start',
-    'How it works',
-    'What I learned',
-    'Built with Claude Code',
-  ],
-  notes: ['What this demonstrates', 'Course & credential', 'Highlights', 'What I learned', 'Built with Claude Code'],
+  default: ['What this demonstrates', 'Quick start', 'What I learned'],
+  notes: ['What this demonstrates', 'What I learned'],
 };
-const RECOMMENDED_HEADINGS = ['Results', 'Next steps'];
 
 const CREDENTIAL_LABELS = {
   certification: 'Certification',
@@ -243,14 +232,12 @@ async function validate({ quiet = false, print = true } = {}) {
       const headings = [...p.readme.matchAll(/^##\s+(.+?)\s*$/gm)].map((x) => x[1].toLowerCase());
       const has = (h) => headings.some((x) => x.startsWith(h.toLowerCase()));
       for (const h of REQUIRED_HEADINGS[m.kind === 'notes' ? 'notes' : 'default'])
-        if (!has(h)) err(`${base}/README.md`, `missing required section "## ${h}" (see docs/project-standards.md)`);
-      for (const h of RECOMMENDED_HEADINGS) if (!has(h)) warn(`${base}/README.md`, `consider adding "## ${h}"`);
+        if (!has(h)) err(`${base}/README.md`, `missing required section "## ${h}" (see projects/_template/README.md)`);
       if (/\{\{\w+\}\}/.test(p.readme)) err(`${base}/README.md`, 'unfilled template placeholder ({{...}})');
     }
 
     const todos = (p.readme?.match(/<!--\s*TODO/g) ?? []).length + (p.metaText.match(/#\s*TODO/g) ?? []).length;
     if (todos && !m.example) warn(base, `${todos} TODO marker(s) still to fill in`);
-    if (!existsSync(path.join(p.dir, 'CLAUDE.md'))) warn(base, 'no CLAUDE.md (agent notes: stack, commands, gotchas)');
     if (m.kind !== 'notes' && !existsSync(path.join(p.dir, '.env.example')) && /api|claude|openai|llm/i.test((m.stack ?? []).join(' ')))
       warn(base, 'uses an AI API but has no .env.example documenting required variables');
   }
@@ -423,108 +410,42 @@ async function build() {
 }
 
 // ── readme ──────────────────────────────────────────────────────────────────
-function shield(label, message, color) {
-  const enc = (s) => encodeURIComponent(String(s).replaceAll('-', '--').replaceAll('_', '__').replaceAll(' ', '_'));
-  // An HTML <img>, not markdown: GitHub doesn't parse markdown inside the centered <p> block.
-  return `<img alt="${label}: ${message}" src="https://img.shields.io/badge/${enc(label)}-${enc(message)}-${color}?style=for-the-badge">`;
-}
-
-function renderReadmeSections(model) {
-  const { projects, courses, stats } = model;
+function renderReadmeSections({ projects, courses }) {
   const courseById = new Map(courses.map((c) => [c.id, c]));
   const exampleTag = (x) => (x.example ? ' <sub>`example`</sub>' : '');
   const projectLink = (p) => `[${cell(p.title)}](${p.path})`;
-  const courseRef = (id) => {
-    const c = courseById.get(id);
-    if (!c) return cell(id);
-    return c.url ? `[${cell(c.name)}](${c.url})<br><sub>${cell(c.issuer)}</sub>` : `${cell(c.name)}<br><sub>${cell(c.issuer)}</sub>`;
-  };
+  const courseLink = (c) => (c.url ? `[${cell(c.name)}](${c.url})` : cell(c.name));
   const demoCell = (p) => {
     if (p.demo.type === 'none' || !p.demo.url) return '—';
-    const target = p.demo.type === 'embed' ? p.page_url : p.demo.url;
-    return `[${DEMO_LABELS[p.demo.type]}](${target})`;
+    return `[${DEMO_LABELS[p.demo.type]}](${p.demo.type === 'embed' ? p.page_url : p.demo.url})`;
   };
 
-  const examplesNote =
-    stats.example_projects || stats.example_courses
-      ? `\n\n<sub>Entries tagged \`example\` show the format and are not counted. Replace them with real ones (see [CONTRIBUTING.md](CONTRIBUTING.md)).</sub>`
-      : '';
-
-  const sections = {};
-
-  sections.stats =
-    `<p align="center">\n  ${[
-      shield('hands-on projects', stats.projects, '4f46e5'),
-      shield('courses', stats.courses, '0891b2'),
-      shield('credentials earned', stats.credentials_earned, '16a34a'),
-      shield('skills', stats.skills, '9333ea'),
-    ].join('\n  ')}\n</p>` + examplesNote;
-
-  const featured = projects.filter((p) => p.featured);
-  sections.featured = featured.length
-    ? [
-        '| | Project | What it demonstrates | Course | Demo |',
-        '|:-:|---|---|---|:-:|',
-        ...featured.map((p) => {
-          const thumb = p.cover ? `<img src="${isUrl(p.cover) ? p.cover : `${p.path}/${p.cover}`}" alt="" width="120">` : '';
-          const skills = p.skills.slice(0, 4).map((s) => `\`${cell(s)}\``).join(' ');
-          return `| ${thumb} | **${projectLink(p)}**${exampleTag(p)} | ${cell(p.tagline)}<br>${skills} | ${p.courses.map(courseRef).join('<br>')} | ${demoCell(p)} |`;
-        }),
-      ].join('\n')
-    : '_No featured projects yet. Set `featured: true` in a project.yaml to spotlight it here._';
-
-  sections.projects = projects.length
-    ? [
-        '| Project | Kind | Status | Course | Stack | Demo |',
-        '|---|---|---|---|---|:-:|',
-        ...projects.map(
-          (p) =>
-            `| **${projectLink(p)}**${exampleTag(p)}<br><sub>${cell(p.tagline)}</sub> | ${p.kind} | ${STATUS_LABELS[p.status]} | ` +
-            `${p.courses.map(courseRef).join('<br>')} | ${p.stack.slice(0, 4).map(cell).join(', ')} | ${demoCell(p)} |`,
-        ),
-      ].join('\n')
-    : '_No projects yet. Run `/new-project` in Claude Code or `npm run new-project -- <slug>`._';
-
-  sections.certifications = courses.length
-    ? [
-        '| | Credential | Issuer | Type | Status | Date | Verify | Projects |',
-        '|:-:|---|---|---|---|---|:-:|---|',
-        ...courses.map((c) => {
-          const badge = c.badge_path ? `<img src="${c.badge_path}" alt="${cell(c.name)} badge" width="48">` : '';
-          const name = c.url ? `[${cell(c.name)}](${c.url})` : cell(c.name);
-          const date = c.issue_date ?? (c.started ? `since ${c.started}` : '—');
-          const verify = c.credential_url ? `[Verify ↗](${c.credential_url})` : '—';
-          const linked = c.projects.length
-            ? c.projects.map((slug) => projectLink(projects.find((p) => p.slug === slug))).join(', ')
-            : '<sub>learning only</sub>';
-          return `| ${badge} | **${name}**${exampleTag(c)} | ${cell(c.issuer)} | ${CREDENTIAL_LABELS[c.credential_type]} | ${STATUS_LABELS[c.status]} | ${date} | ${verify} | ${linked} |`;
-        }),
-      ].join('\n')
-    : '_No courses registered yet. Add one with `/add-course`._';
-
-  // Skills matrix: where each skill was demonstrated (projects) and learned (courses).
-  const skillMap = new Map();
-  const touch = (skill) => {
-    const key = skill.toLowerCase();
-    if (!skillMap.has(key)) skillMap.set(key, { name: skill, projects: [], courses: [] });
-    return skillMap.get(key);
+  return {
+    projects: projects.length
+      ? [
+          '| Demo | Course | Status | Try it |',
+          '|---|---|---|:-:|',
+          ...projects.map(
+            (p) =>
+              `| **${projectLink(p)}**${exampleTag(p)}<br><sub>${cell(p.tagline)}</sub> | ` +
+              `${p.courses.map((id) => (courseById.has(id) ? courseLink(courseById.get(id)) : cell(id))).join('<br>')} | ` +
+              `${STATUS_LABELS[p.status]} | ${demoCell(p)} |`,
+          ),
+        ].join('\n')
+      : '_No demos yet. Run `/new-project` in Claude Code._',
+    certifications: courses.length
+      ? [
+          '| Course | Issuer | Type | Status | Date | Verify |',
+          '|---|---|---|---|---|:-:|',
+          ...courses.map((c) => {
+            const badge = c.badge_path ? `<img src="${c.badge_path}" alt="" width="32"> ` : '';
+            const date = c.issue_date ?? (c.started ? `since ${c.started}` : '—');
+            const verify = c.credential_url ? `[Verify ↗](${c.credential_url})` : '—';
+            return `| ${badge}${courseLink(c)}${exampleTag(c)} | ${cell(c.issuer)} | ${CREDENTIAL_LABELS[c.credential_type]} | ${STATUS_LABELS[c.status]} | ${date} | ${verify} |`;
+          }),
+        ].join('\n')
+      : '_No courses yet. Run `/add-course` in Claude Code._',
   };
-  for (const p of projects) for (const s of p.skills) touch(s).projects.push(p);
-  for (const c of courses) for (const s of c.skills) touch(s).courses.push(c);
-  const skills = [...skillMap.values()].sort((a, b) => a.name.localeCompare(b.name));
-  sections.skills = skills.length
-    ? [
-        '| Skill | Demonstrated in | Learned in |',
-        '|---|---|---|',
-        ...skills.map(
-          (s) =>
-            `| ${cell(s.name)} | ${s.projects.map((p) => projectLink(p) + (p.example ? ' <sub>`example`</sub>' : '')).join(', ') || '—'} | ` +
-            `${s.courses.map((c) => cell(c.name) + (c.example ? ' <sub>`example`</sub>' : '')).join(', ') || '—'} |`,
-        ),
-      ].join('\n')
-    : '_Skills appear here as projects and courses are added._';
-
-  return sections;
 }
 
 function applySections(markdown, sections) {
@@ -567,27 +488,32 @@ async function summary() {
     active.length ? `In progress: ${active.join(', ')}.` : null,
     errors.length
       ? `Catalog: ${plural(errors.length, 'error')}. Run \`npm run catalog:validate\` and fix before committing.`
-      : `Catalog: valid${warnings.length ? ` (${plural(warnings.length, 'warning')}; /portfolio-review lists gaps)` : ''}.`,
-    'Workflows: /new-project, /add-course, /document-project, /sync-catalog, /portfolio-review.',
+      : `Catalog: valid${warnings.length ? ` (${plural(warnings.length, 'warning')})` : ''}.`,
+    'Skills: /add-course, /new-project.',
   ];
   console.log(lines.filter(Boolean).join('\n'));
 }
 
 // ── new ─────────────────────────────────────────────────────────────────────
 async function scaffold(slug, flags) {
-  if (!slug) die('usage: npm run new-project -- <slug> [--title "Title"] [--course <course-id>] [--kind app|agent|notebook|pipeline|notes]');
+  if (!slug) die('usage: npm run new-project -- <slug> --course <course-id> [--title "Title"] [--kind app|agent|notebook|pipeline|notes]');
   if (!SLUG_RE.test(slug)) die(`"${slug}" is not a valid slug (lowercase kebab-case, e.g. rag-support-bot)`);
   const kind = flags.kind ?? 'app';
   if (!KINDS.includes(kind)) die(`--kind must be one of ${KINDS.join(', ')}`);
+  const { courses } = await loadCatalog();
+  const course = courses.find((c) => c.id === flags.course);
+  if (!course) die(`--course must be one of: ${courses.map((c) => c.id).join(', ')} (add one with /add-course)`);
   const dest = path.join(P.projects, slug);
-  if (existsSync(dest)) die(`projects/${slug} already exists`);
+  if (existsSync(path.join(dest, 'project.yaml'))) die(`projects/${slug} already exists`);
   if (!existsSync(P.template)) die('projects/_template is missing');
 
   await cp(P.template, dest, { recursive: true });
   const vars = {
     slug,
     title: typeof flags.title === 'string' ? flags.title : titleCase(slug),
-    course: typeof flags.course === 'string' ? flags.course : 'TODO-set-course-id',
+    course: course.id,
+    course_link: course.url ? `[${course.name}](${course.url})` : course.name,
+    issuer: course.issuer,
     kind,
     today: today(),
   };
@@ -597,13 +523,7 @@ async function scaffold(slug, flags) {
     await writeFile(file, text.replace(/\{\{(\w+)\}\}/g, (match, key) => vars[key] ?? match));
   }
 
-  const steps = [
-    `Fill in projects/${slug}/project.yaml (tagline, summary, skills, stack, highlights, demo)`,
-    !flags.course && 'Set `courses:` to a course id from catalog/courses.yaml (or register one with /add-course)',
-    'Write the README sections, then run: npm run catalog:check && npm run catalog:readme',
-  ].filter(Boolean);
-  console.log(`✔ created projects/${slug} from the template\nNext:`);
-  steps.forEach((step, i) => console.log(`  ${i + 1}. ${step}`));
+  console.log(`✔ created projects/${slug} from the template. Build your demo in there.`);
 }
 
 // ── CLI ─────────────────────────────────────────────────────────────────────

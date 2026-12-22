@@ -31,7 +31,7 @@ try {
   const details = `${error.stdout ?? ''}${error.stderr ?? ''}`.trim() || String(error.message);
   process.stderr.write(
     `Catalog validation failed after editing ${rel}:\n${details}\n\n` +
-      'Fix these at the source (see catalog/schema/ and docs/project-standards.md). ' +
+      'Fix these at the source (see catalog/schema/). ' +
       'If a fix needs a credential fact you do not know (ID, date, URL), ask the user rather than guessing.\n',
   );
   process.exit(2);

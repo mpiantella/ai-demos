@@ -60,6 +60,9 @@ wandb/
 logs/
 *.log
 
+# ── Local leftovers: kept on this machine only ────────────────
+_archive/
+
 # ── Claude Code: personal, not shared ─────────────────────────
 CLAUDE.local.md
 .claude/settings.local.json

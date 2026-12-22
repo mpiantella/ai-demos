@@ -1,8 +1,7 @@
 name: CI
 
 # Validates catalog metadata, checks the README's generated sections are current,
-# and makes sure the showcase site still builds. Project-specific test suites run
-# in their own workflows (see docs/templates/project-ci.yml).
+# and makes sure the showcase site still builds.
 
 on:
   pull_request:
