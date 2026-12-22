@@ -3,7 +3,7 @@
 # Every course, certification and badge goes here, whether or not it has a
 # hands-on project. Projects reference these ids in `courses:`.
 #
-# Schema: catalog/schema/courses.schema.json · Guide: docs/project-standards.md
+# Schema: catalog/schema/courses.schema.json
 # Add or update entries with `/add-course` in Claude Code, then run
 # `npm run catalog:check && npm run catalog:readme`.
 #
@@ -32,6 +32,15 @@
 #      - One sentence per insight, especially for courses without a project.
 
 courses:
+  - id: deeplearning-ai-mcp-box-files
+    name: "Build AI Apps with MCP Server: Working with Box Files"
+    issuer: DeepLearning.AI
+    url: https://www.deeplearning.ai/short-courses/build-ai-apps-with-mcp-server-working-with-box-files
+    credential_type: course-completion
+    level: intermediate
+    status: in-progress
+    started: 2026-12-21
+
   - id: example-course
     name: Example Course (replace with your first real course)
     issuer: Example Academy

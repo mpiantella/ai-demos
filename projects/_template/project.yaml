@@ -1,37 +1,18 @@
-# Project metadata: the source of truth for the root README, the showcase site
-# and the catalog.json feed. Schema: catalog/schema/project.schema.json
-# Validate with `npm run catalog:validate`. Lines marked "# TODO" still need you.
-
-slug: "{{slug}}" # must equal the folder name
+# This is what shows up in the root README and on the showcase site.
+slug: "{{slug}}"
 title: "{{title}}"
-tagline: "TODO: one-line hook. Lead with the outcome (max 140 chars)" # TODO
-summary: >- # TODO
-  TODO: 2-4 sentences. The problem, what you built, and why it matters.
+tagline: "TODO: one line on what this demo does" # TODO
 kind: {{kind}} # app | agent | notebook | pipeline | notes
 courses:
-  - {{course}} # TODO: id(s) from catalog/courses.yaml
-status: in-progress # planned | in-progress | complete
-featured: false
-skills: # TODO: skills demonstrated, Title case
-  - TODO skill
-stack: # TODO: languages, frameworks, services
-  - TODO stack item
-models: [] # model IDs exactly as passed to the API, e.g. claude-sonnet-5-5
-highlights: # TODO: up to 5 concrete bullets; quantify only what you measured
-  - TODO highlight
-# cover: assets/cover.png       # optional card image, relative to this folder
+  - {{course}}
+status: in-progress # planned | in-progress | complete (then also set completed: YYYY-MM-DD)
 started: {{today}}
-# completed: YYYY-MM-DD         # required once status is complete
+skills: [] # e.g. [Tool use, Prompt engineering]
+stack: [] # e.g. [Python, Claude API]
 demo:
-  type: none # embed | external | video | notebook | none
-  # path: demo                  # embed: folder with index.html (static build)
-  # build: npm ci && npm run build   # embed: optional build step (Node demos)
-  # url: https://...            # external | video | notebook
-  # note: Bring your own API key
+  type: none # embed (path: demo) | external | video | notebook (url: https://...) | none
 ai_assistance:
   tools: [Claude Code]
   level: pair # none | minimal | pair | agent-led
-  notes: TODO describe what the agents did and what you reviewed or changed # TODO
-# links:
-#   - label: Write-up
-#     url: https://...
+
+# Optional: summary, highlights, models, cover, featured, links

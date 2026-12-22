@@ -1,0 +1,18 @@
+# This is what shows up in the root README and on the showcase site.
+slug: "box-mcp-invoice-agent"
+title: "Box MCP Invoice Agent"
+tagline: "TODO: one line on what this demo does" # TODO
+kind: agent # app | agent | notebook | pipeline | notes
+courses:
+  - deeplearning-ai-mcp-box-files
+status: in-progress # planned | in-progress | complete (then also set completed: YYYY-MM-DD)
+started: 2026-12-21
+skills: [] # e.g. [Tool use, Prompt engineering]
+stack: [] # e.g. [Python, Claude API]
+demo:
+  type: none # embed (path: demo) | external | video | notebook (url: https://...) | none
+ai_assistance:
+  tools: [Claude Code]
+  level: pair # none | minimal | pair | agent-led
+
+# Optional: summary, highlights, models, cover, featured, links
