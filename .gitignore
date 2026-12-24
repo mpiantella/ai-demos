@@ -2,8 +2,8 @@
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/*
-!.vscode/extensions.json
+**/.vscode/*
+!**/.vscode/extensions.json
 *.swp
 
 # ── Secrets: never commit (use .env.example as the template) ──
@@ -46,6 +46,7 @@ venv/
 .ruff_cache/
 .mypy_cache/
 .ipynb_checkpoints/
+invoices.db*
 
 # ── ML artifacts: keep large binaries out of git ──────────────
 *.ckpt

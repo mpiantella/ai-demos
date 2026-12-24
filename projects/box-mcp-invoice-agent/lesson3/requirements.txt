@@ -1,0 +1,10 @@
+python-dotenv
+google-adk[a2a]
+# L5 uses the 0.3 A2A API; 1.x renamed much of it
+a2a-sdk[http-server]<1
+mcp<2
+nest-asyncio
+uvicorn
+# no Intel Mac build in the newest releases; don't compile from source
+--only-binary cryptography
+ipykernel
