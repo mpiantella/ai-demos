@@ -38,8 +38,10 @@ courses:
     url: https://www.deeplearning.ai/short-courses/build-ai-apps-with-mcp-server-working-with-box-files
     credential_type: course-completion
     level: intermediate
-    status: in-progress
+    status: completed
     started: 2026-12-21
+    issue_date: 2026-12-24
+    credential_url: https://www.deeplearning.ai/accomplishments/65d66545-4b57-4a8e-964f-c3d69298f6ff
 
   - id: example-course
     name: Example Course (replace with your first real course)

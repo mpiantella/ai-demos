@@ -1,0 +1,5 @@
+python-dotenv
+google-genai
+# L3 uses tool.inputSchema, which mcp 2.x renamed
+mcp<2
+ipykernel

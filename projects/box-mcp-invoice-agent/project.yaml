@@ -1,18 +1,29 @@
 # This is what shows up in the root README and on the showcase site.
 slug: "box-mcp-invoice-agent"
 title: "Box MCP Invoice Agent"
-tagline: "TODO: one line on what this demo does" # TODO
+tagline: "Extracts invoice data with Gemini, from local PDFs to Box over MCP to a three-agent A2A system"
+summary: "Builds one invoice workflow three ways: reading local PDFs, calling Box's hosted MCP server as tools for Gemini, and splitting the work between agents that communicate over A2A."
 kind: agent # app | agent | notebook | pipeline | notes
 courses:
   - deeplearning-ai-mcp-box-files
-status: in-progress # planned | in-progress | complete (then also set completed: YYYY-MM-DD)
+status: complete # planned | in-progress | complete (then also set completed: YYYY-MM-DD)
 started: 2026-12-21
-skills: [] # e.g. [Tool use, Prompt engineering]
-stack: [] # e.g. [Python, Claude API]
+completed: 2026-12-24
+skills: [Tool use, Model Context Protocol, Structured data extraction, Multi-agent orchestration, Agent-to-Agent protocol, OAuth]
+stack: [Python, Jupyter, Gemini API, Box MCP server, Google ADK, A2A SDK, SQLite]
+models: [gemini-3.5-flash-lite]
+highlights:
+  - "Moves extraction from local PDF parsing to Box AI, called as an MCP tool"
+  - "Signs in to Box's hosted MCP server with OAuth, keeping tokens in memory only"
+  - "An orchestrator delegates file listing and data extraction to two agents over A2A"
 demo:
   type: none # embed (path: demo) | external | video | notebook (url: https://...) | none
 ai_assistance:
   tools: [Claude Code]
   level: pair # none | minimal | pair | agent-led
+  notes: "Course notebooks; Claude Code set up the environments, moved two lessons to Box's hosted MCP server and drafted the write-up."
 
 # Optional: summary, highlights, models, cover, featured, links
+links:
+  - label: Certificate of completion
+    url: https://www.deeplearning.ai/accomplishments/65d66545-4b57-4a8e-964f-c3d69298f6ff
