@@ -43,6 +43,17 @@ courses:
     issue_date: 2026-12-24
     credential_url: https://www.deeplearning.ai/accomplishments/65d66545-4b57-4a8e-964f-c3d69298f6ff
 
+  - id: deeplearning-ai-intro-to-genai-for-software-development
+    name: Introduction to Generative AI for Software Development
+    issuer: DeepLearning.AI
+    credential_type: certificate
+    level: foundational
+    status: completed
+    issue_date: 2026-01-02
+    credential_id: ac517ffc-4995-4a46-ac05-ef3683f80708
+    credential_url: https://www.deeplearning.ai/certificates/ac517ffc-4995-4a46-ac05-ef3683f80708
+    skills: [LLMs, Generative AI, Machine Learning, Software Development, Software Engineering]
+
   - id: example-course
     name: Example Course (replace with your first real course)
     issuer: Example Academy

@@ -9,6 +9,7 @@ displayed in one place: the **[showcase site](https://mpiantella.github.io/ai-de
 | Demo | Course | Status | Try it |
 |---|---|---|:-:|
 | **[Prompt Anatomy Builder](projects/example-prompt-playground)** <sub>`example`</sub><br><sub>Compose a structured prompt block by block and see how role, context, examples and format shape it.</sub> | [Example Course (replace with your first real course)](https://example.com/courses/prompt-engineering) | ✅ Complete | [▶ Live demo](https://mpiantella.github.io/ai-demos/projects/example-prompt-playground/) |
+| **[Introduction to Generative AI for Software Development](projects/generative-ai-software-development)**<br><sub>Course notes on transformers, prompting LLMs and LLM-assisted code analysis</sub> | Introduction to Generative AI for Software Development | ✅ Complete | — |
 | **[Box MCP Invoice Agent](projects/box-mcp-invoice-agent)**<br><sub>Extracts invoice data with Gemini, from local PDFs to Box over MCP to a three-agent A2A system</sub> | [Build AI Apps with MCP Server: Working with Box Files](https://www.deeplearning.ai/short-courses/build-ai-apps-with-mcp-server-working-with-box-files) | ✅ Complete | — |
 <!-- catalog:projects:end -->
 
@@ -18,6 +19,7 @@ displayed in one place: the **[showcase site](https://mpiantella.github.io/ai-de
 | Course | Issuer | Type | Status | Date | Verify |
 |---|---|---|---|---|:-:|
 | [Build AI Apps with MCP Server: Working with Box Files](https://www.deeplearning.ai/short-courses/build-ai-apps-with-mcp-server-working-with-box-files) | DeepLearning.AI | Course | ✅ Earned | 2026-12-24 | [Verify ↗](https://www.deeplearning.ai/accomplishments/65d66545-4b57-4a8e-964f-c3d69298f6ff) |
+| Introduction to Generative AI for Software Development | DeepLearning.AI | Certificate | ✅ Earned | 2026-01-02 | [Verify ↗](https://www.deeplearning.ai/certificates/ac517ffc-4995-4a46-ac05-ef3683f80708) |
 | [Example Course (replace with your first real course)](https://example.com/courses/prompt-engineering) <sub>`example`</sub> | Example Academy | Badge | 🚧 In progress | since 2026-12-20 | — |
 <!-- catalog:certifications:end -->
 

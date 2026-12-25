@@ -63,6 +63,8 @@ logs/
 
 # ── Local leftovers: kept on this machine only ────────────────
 _archive/
+# downloaded course materials
+*_resources.zip
 
 # ── Claude Code: personal, not shared ─────────────────────────
 CLAUDE.local.md

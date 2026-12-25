@@ -1,0 +1,19 @@
+# This is what shows up in the root README and on the showcase site.
+slug: "generative-ai-software-development"
+title: "Introduction to Generative AI for Software Development"
+tagline: "Course notes on transformers, prompting LLMs and LLM-assisted code analysis"
+kind: notes # app | agent | notebook | pipeline | notes
+courses:
+  - deeplearning-ai-intro-to-genai-for-software-development
+status: complete # planned | in-progress | complete (then also set completed: YYYY-MM-DD)
+started: 2026-12-24
+completed: 2026-12-25
+skills: [] # e.g. [Tool use, Prompt engineering]
+stack: [] # e.g. [Python, Claude API]
+demo:
+  type: none # embed (path: demo) | external | video | notebook (url: https://...) | none
+ai_assistance:
+  tools: [Claude Code]
+  level: pair # none | minimal | pair | agent-led
+
+# Optional: summary, highlights, models, cover, featured, links
