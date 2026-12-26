@@ -72,6 +72,7 @@ courses:
     url: https://academy.claude.com/courses/introduction-to-model-context-protocol
     credential_type: badge
     status: completed
+    started: 2026-12-25
     issue_date: 2026-12-26
     credential_url: https://academy.claude.com/verify/2a6cdca891ee96de248a1cc84cd6cc0a
     badge_url: badges/anthropic-introduction-to-model-context-protocol.png

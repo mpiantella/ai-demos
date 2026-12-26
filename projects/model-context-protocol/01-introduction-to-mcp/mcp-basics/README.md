@@ -1,7 +1,8 @@
 # MCP Basics
 
 A command-line chat with Claude that uses an MCP server for documents. Built for
-[Introduction to Model Context Protocol](../README.md).
+[Introduction to Model Context Protocol](../README.md). Concepts and dated practices are in the
+[study guide](../STUDY-GUIDE.md).
 
 ## Run it
 
@@ -62,6 +63,14 @@ sequenceDiagram
         C->>M: read_resource("docs://documents")
         M->>S: resources/read
         S-->>C: list of doc ids
+
+        C->>M: list_prompts()
+        M->>S: prompts/list
+        S-->>C: format
+
+        C->>M: get_prompt("format", {doc_id})
+        M->>S: prompts/get
+        S-->>C: messages to send to the model
 
         Note over C,S: Unknown doc_id returns a result with isError = true
     end
@@ -165,10 +174,57 @@ sequenceDiagram
     Ch-->>U: answer
 ```
 
+### Running a prompt: `/format plan.md`
+
+The user picks the prompt, the server fills it in, and Claude then edits the document with a tool.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as You
+    participant Ch as Chat.run (core/chat.py)
+    participant CC as CliChat (core/cli_chat.py)
+    participant L as Claude (core/claude.py)
+    participant T as ToolManager (core/tools.py)
+    participant M as MCPClient
+    participant S as mcp_server.py
+
+    U->>Ch: /format plan.md
+    Ch->>CC: _process_query(query)
+    CC->>M: get_prompt("format", {"doc_id": "plan.md"})
+    M->>S: prompts/get
+    S->>S: format_document("plan.md")
+    S-->>M: one user message
+    M-->>CC: messages
+    CC-->>Ch: added to the conversation
+
+    Ch->>T: get_all_tools(clients)
+    T->>M: list_tools()
+    M->>S: tools/list
+    S-->>T: tools
+
+    Ch->>L: messages + tools
+    L-->>Ch: tool_use: edit_document
+    Ch->>T: execute_tool_requests(clients, response)
+    T->>M: call_tool("edit_document", {doc_id, old_str, new_str})
+    M->>S: tools/call
+    S->>S: edit_document("plan.md")
+    S-->>T: CallToolResult
+    T-->>Ch: tool_result block
+
+    Ch->>L: messages with the tool_result + tools
+    L-->>Ch: final text
+    Ch-->>U: the formatted document
+```
+
+Claude may first call `read_doc_contents`, since the prompt gives it only the document id.
+As in the question above, the tool list is fetched again before each call to Claude.
+
+## Notes
+
 - The loop in `Chat.run` repeats for as long as Claude answers with `tool_use`.
 - Claude only asks for a tool. `ToolManager` is what runs it.
 - `edit_document` follows the same path as `read_doc_contents`.
-- `/format <doc_id>` calls `prompts/get` and sends the returned message to Claude, which then uses `edit_document`.
 - `@plan.md` mentions read the doc through `resources/read`, not a tool.
 - At startup `main.py` calls `resources/read` and `prompts/list`, to fill the `@` and `/` autocomplete.
 

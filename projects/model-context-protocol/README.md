@@ -40,7 +40,7 @@ cp ../../.env.example .env   # then add your API key
 uv run main.py
 ```
 
-More in the [mcp-basics README](01-introduction-to-mcp/mcp-basics/README.md).
+More in the [mcp-basics README](01-introduction-to-mcp/mcp-basics/README.md) and the [study guide](01-introduction-to-mcp/STUDY-GUIDE.md).
 
 ## How it works
 

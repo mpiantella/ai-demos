@@ -8,7 +8,8 @@ with Claude, an MCP client and an MCP server that holds a few documents.
 - **Prompt:** `/format` rewrites a document in Markdown.
 - **Testing:** the MCP Inspector and a client to server test.
 
-Run steps and flow diagrams are in the [mcp-basics README](mcp-basics/README.md).
+Run steps and flow diagrams are in the [mcp-basics README](mcp-basics/README.md). Concepts and
+outdated practices are in the [study guide](STUDY-GUIDE.md).
 The next course, [Build an MCP server](../02-build-an-mcp-server/README.md), gets its own folder.
 
 ## Badge
