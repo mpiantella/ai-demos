@@ -11,4 +11,6 @@ with Claude, an MCP client and an MCP server that holds a few documents.
 Run steps and flow diagrams are in the [mcp-basics README](mcp-basics/README.md).
 The next course, [Build an MCP server](../02-build-an-mcp-server/README.md), gets its own folder.
 
-<!-- TODO: add the badge screenshot, and record the course in catalog/courses.yaml -->
+## Badge
+
+[![Course completion badge](../../../catalog/badges/anthropic-introduction-to-model-context-protocol.png)](https://academy.claude.com/verify/2a6cdca891ee96de248a1cc84cd6cc0a)
