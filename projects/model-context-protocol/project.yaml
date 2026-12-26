@@ -1,0 +1,19 @@
+# This is what shows up in the root README and on the showcase site.
+slug: "model-context-protocol"
+title: "Model Context Protocol"
+tagline: "Build an MCP server, then connect Claude to it."
+kind: app # app | agent | notebook | pipeline | notes
+courses:
+  - anthropic-introduction-to-model-context-protocol
+  - anthropic-build-an-mcp-server
+status: in-progress # planned | in-progress | complete (then also set completed: YYYY-MM-DD)
+started: 2026-12-25
+skills: [Model Context Protocol, Tool use]
+stack: [Python, MCP Python SDK, Claude API, uv]
+demo:
+  type: none # embed (path: demo) | external | video | notebook (url: https://...) | none
+ai_assistance:
+  tools: [Claude Code]
+  level: pair # none | minimal | pair | agent-led
+
+# Optional: summary, highlights, models, cover, featured, links

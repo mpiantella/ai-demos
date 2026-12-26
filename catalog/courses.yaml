@@ -65,6 +65,24 @@ courses:
     credential_url: https://academy.claude.com/verify/4f6775f1f83a00f31634f5b6d494c006
     hours: 1.5
 
+  - id: anthropic-introduction-to-model-context-protocol
+    name: Introduction to Model Context Protocol
+    issuer: Anthropic
+    platform: Claude Academy
+    url: https://academy.claude.com/courses/introduction-to-model-context-protocol
+    credential_type: badge
+    status: in-progress
+    hours: 1
+
+  - id: anthropic-build-an-mcp-server
+    name: Build an MCP server
+    issuer: Anthropic
+    platform: Claude Academy
+    url: https://academy.claude.com/courses/build-an-mcp-server
+    credential_type: course-completion
+    status: in-progress
+    hours: 2.5
+
   - id: example-course
     name: Example Course (replace with your first real course)
     issuer: Example Academy

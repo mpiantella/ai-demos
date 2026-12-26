@@ -1,5 +1,12 @@
 # Box MCP Invoice Agent
 
+## TODO: UPDATE STRUCTURE FOR DEMO
+
+The repo holds the files and folder used to complete the course, but running the python notebooks locally gave me the experience needed to set them up and execute them. As it turns out the code was outdated. The course today points at cloning the repe while Box has moved to integrations configuded from the developer dashboards and the Tools used have been renamed.
+
+All the this was done and tested and executed. Maybe a run of the notebooks could be attached to the rendering page and a walktrhough of what was done to complete the certification with a summary of learnings and an example of how this can be put to use in other domains.
+
+
 > Reads PDF invoices, extracts the key fields with Gemini and reports totals by client.
 
 **Course:** [Build AI Apps with MCP Server: Working with Box Files](https://www.deeplearning.ai/short-courses/build-ai-apps-with-mcp-server-working-with-box-files) · DeepLearning.AI · [Certificate of completion](https://www.deeplearning.ai/accomplishments/65d66545-4b57-4a8e-964f-c3d69298f6ff)
