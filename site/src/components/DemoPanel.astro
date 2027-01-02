@@ -28,12 +28,12 @@ const cta = {
           <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" />
           Live demo
         </h2>
-        <a href={url(demo.src)} target="_blank" rel="noopener" class="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+        <a href={url(`${demo.src}index.html`)} target="_blank" rel="noopener" class="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">
           Open full screen ↗
         </a>
       </div>
       <iframe
-        src={url(demo.src)}
+        src={url(`${demo.src}index.html`)}
         title={`${project.title}: live demo`}
         loading="lazy"
         class="h-[760px] w-full bg-white dark:bg-slate-950"
