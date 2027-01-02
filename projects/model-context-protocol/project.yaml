@@ -16,4 +16,8 @@ ai_assistance:
   tools: [Claude Code]
   level: pair # none | minimal | pair | agent-led
 
+highlights:
+  - A local MCP server that gives Claude live US weather alerts and forecasts
+  - A document chat app using MCP tools, resources and prompts
+
 # Optional: summary, highlights, models, cover, featured, links
