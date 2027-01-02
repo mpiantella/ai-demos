@@ -88,21 +88,3 @@ courses:
     issue_date: 2026-12-27
     credential_url: https://academy.claude.com/verify/119d3a7f9e90c115f69d26db330a0a6f
     hours: 2.5
-
-  - id: example-course
-    name: Example Course (replace with your first real course)
-    issuer: Example Academy
-    url: https://example.com/courses/prompt-engineering
-    credential_type: badge
-    level: foundational
-    status: in-progress
-    started: 2026-12-20
-    hours: 4
-    skills:
-      - Prompt engineering
-      - Structured prompting
-      - Few-shot examples
-    key_takeaways:
-      - Separating role, context, task and output format makes prompts easier to debug and reuse.
-      - Delimiting inputs with XML-style tags reduces ambiguity between instructions and data.
-    example: true

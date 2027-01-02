@@ -1,13 +1,5 @@
 # Model Context Protocol
 
-> [!NOTE]
-> **TODO: record the demo** for Introduction to Model Context Protocol, when prepping the portfolio demos.
-> Record myself using the MCP client against the MCP server, with the [flow diagrams](01-introduction-to-mcp/mcp-basics/README.md#client-to-server-flow), and show:
->
-> - the MCP Inspector
-> - the tools, resources and prompt I added, working in the running app
-> - the adjustments made to the code to make it work
-
 > Build an MCP server, then connect Claude to it.
 
 **Courses:** [Introduction to Model Context Protocol](https://academy.claude.com/courses/introduction-to-model-context-protocol), then [Build an MCP server](https://academy.claude.com/courses/build-an-mcp-server) · Claude Academy
