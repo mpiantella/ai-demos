@@ -83,8 +83,10 @@ courses:
     issuer: Anthropic
     platform: Claude Academy
     url: https://academy.claude.com/courses/build-an-mcp-server
-    credential_type: course-completion
-    status: in-progress
+    credential_type: badge
+    status: completed
+    issue_date: 2026-12-27
+    credential_url: https://academy.claude.com/verify/119d3a7f9e90c115f69d26db330a0a6f
     hours: 2.5
 
   - id: example-course
