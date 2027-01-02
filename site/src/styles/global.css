@@ -50,6 +50,12 @@ html {
   background: color-mix(in oklab, var(--color-amber-500) 10%, transparent);
 }
 
+/* The typography plugin draws literal backticks around inline code; READMEs don't want them. */
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+
 /* Mermaid diagrams rendered on the client. */
 .mermaid-diagram svg {
   max-width: 100%;
